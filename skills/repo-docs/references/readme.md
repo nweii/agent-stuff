@@ -17,16 +17,17 @@ When a reader's first question is how the project differs from a well-known neig
 
 ## Show it working
 
-Showing the project doing its job, right after the opening, is strongly recommended and rarely required. A project with a UI benefits most; a small utility, an early release, or an owner without time to capture visuals can ship without one. When a README lacks a visual, suggest the specific shot that would help most and where it would go, and let the owner decide. Never add a placeholder image or a link to a file that does not exist.
+Before setup starts, help a stranger picture using the project once it is running. Pick the form that fits what the project actually feels like to use; never add a placeholder image or a link to a file that does not exist.
 
-- For anything with a UI, use a screenshot, a short GIF, or a short video when the feature is motion (transitions, drag interactions). Give each image alt text that says what it shows. Supply light and dark variants with `<picture>` when the image has a background.
-- For a CLI, library, or MCP server, a code block does the job: a command or call and the real output it returns, in a `console` block for terminal sessions.
+- For a UI, use a screenshot, short GIF, or short video when the feature is motion (transitions, drag interactions). Give each image alt text that says what it shows, and supply light and dark variants with `<picture>` when the image has a background. When a UI project ships without visuals, suggest the specific shot that would help most and where it would go, and let the owner decide.
+- For a CLI or library, a code block does the job: a command or call and the real output it returns, in a `console` block for terminal sessions.
+- For an MCP server, bot, or interactive workflow where a single screenshot or terminal snippet cannot show the experience (or no visual exists yet), walk through one everyday interaction in 3 to 5 concrete steps from user action to visible result. Fold that walkthrough into the opening or fit section when keeping them separate would repeat the same premise.
 - Caption any benchmark or chart with its conditions (hardware, cache state, data size).
 - Give each key feature its own captioned image when a single hero shot cannot show them.
 
 ## Section order by project type
 
-Choose the list that matches the project and use only the sections it needs. Move a section earlier when this project's readers need it sooner (limits that decide adoption, a warning every reader must see). License is always last.
+These lists name reader jobs in typical order, not mandatory headings. Use only what the project needs, combine adjacent jobs when one section carries both naturally (such as showing day-to-day use and explaining when the project fits), and move material earlier when it decides adoption or warns every reader. License is always last.
 
 **App or plugin** (desktop utility, editor or note-app plugin, browser extension):
 
@@ -48,7 +49,7 @@ Choose the list that matches the project and use only the sections it needs. Mov
 
 **CLI:** opening, a terminal demo, install (primary command, labelled alternates, a try-without-installing one-liner such as `uvx` or `npx` when available), usage, when not to use it, a link to full docs, troubleshooting, development, license.
 
-**Service, MCP server, or template:** opening, "When to use it" (including when a platform-native option fits better), features, what you need, deploy or set up, connect, verify the connection, reference tables (tools, variables), optional setups, security, troubleshooting, develop locally, license.
+**Service, MCP server, or template:** opening, day-to-day use and fit (including when a simpler or platform-native option works better), features, what you need, deploy or set up, connect, verify the connection, reference tables (tools, variables), optional setups, security, troubleshooting, develop locally, license.
 
 **Personal collection** (skills, dotfiles, snippets): may open in the first person and say plainly that it is personal; explain how a stranger can use or adapt the pieces.
 
@@ -62,7 +63,7 @@ Once a second doc or a docs site exists, the README becomes a front door. Keep t
 
 Prefer a short Features list for repositories presented as products for others to use, or where adoption merits a fuller overview. It gives readers a quick view of the project's most distinctive aspects, especially when comparing alternatives. A small utility or reference repository can omit it when the opening already gives readers enough to decide.
 
-Use a few bullets, each with a **bold lead-in** stating a meaningful capability or benefit, followed by a plain supporting sentence. End the lead-in with a period. Short concrete fragments work for a library ("Zero dependencies", "Works with server rendering"). Select and order the bullets by what helps readers decide whether the project fits; lead with its strongest distinguishing capability. Cover meaningful differences in workflow, control, compatibility, or constraints rather than inventorying every feature. A feature need not be unique to help readers compare.
+Use a few bullets, each with a **bold lead-in** stating a meaningful capability or benefit in the reader's own vocabulary, followed by a plain supporting sentence. End the lead-in with a period. Short concrete fragments work for a library ("Zero dependencies", "Works with server rendering"). Keep protocol and implementation terms for developer-focused repos where those terms decide adoption. Select and order the bullets by what helps readers decide whether the project fits; lead with its strongest distinguishing capability. Cover meaningful differences in workflow, control, compatibility, or constraints rather than inventorying every feature. A feature need not be unique to help readers compare.
 
 Test every lead-in on its own: does it convey a concrete point, meaningful capability, or reader benefit? A category such as "Read and write access" or "Calendar details" leaves the reader to infer the point; "Configurable permissions" names a meaningful choice. The supporting sentence explains that choice or result. Apply this test across the entire feature list, keeping claims specific and literal.
 

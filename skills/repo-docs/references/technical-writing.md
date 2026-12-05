@@ -88,7 +88,7 @@ Read the draft aloud and check for these patterns:
 - Mix sentence lengths. A short sentence can establish a point; a longer sentence can carry its condition or consequence. Rejoin clipped sentences when the result stays clear.
 - Vary sentence openings without substituting synonyms for established technical terms.
 - Prefer specific consequences to vague warnings. Say what fails and under which condition.
-- Use literal developer language and define a named pattern when first introducing it. Replace invented jargon with a direct description of the action or constraint.
+- Match vocabulary to the reader's technical level. Describe behavior and user control in plain words in openings, feature lists, and summaries; keep exact symbols, commands, routes, and protocol terms in setup steps and reference where a reader or coding agent needs them. Define a named pattern when first introducing it, and replace invented jargon with a direct description of the action or constraint.
 - Cut filler, AI stock phrases, redundant qualifiers, repetitive framing, and formatting that adds emphasis without meaning. Use the repo-docs audit checklist for the review.
 
 When a revision exposes a recurring jargon or filler pattern absent from the checklist, propose the offending phrase and a concrete replacement in the handoff. Include a proposed checklist diff for a separately scoped update.

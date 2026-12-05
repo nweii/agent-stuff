@@ -3,7 +3,7 @@ name: repo-docs
 description: "Use when writing, revising, or auditing READMEs, repo docs, RFCs, PR descriptions, or commit messages, or preparing docs for public release. Agent-facing files such as AGENTS.md belong to writing-for-agents."
 metadata:
   author: nweii
-  version: "0.2.0"
+  version: "0.2.1"
   credit: "Technical-writing guidance adapted from https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md"
 ---
 
@@ -23,7 +23,7 @@ RFCs use the document-mode guidance for their sections. PR descriptions and comm
 
 Read the doc you are changing, its siblings, the code and config behind each claim, and every **echo** of its facts elsewhere (website copy, storefront text, in-app help, installed docs, other docs in the repo). Check the repo's visibility with `gh repo view --json visibility` and look for existing conventions: a docs site, a style the other docs share, README requirements from the plugin or package directory the project ships through.
 
-Done when you can name the audience, the conventions that bind the doc, every echo location, and the code path behind each claim you will touch.
+Done when you can name the audience and their technical level (end user, tinkerer, or developer), the conventions that bind the doc, every echo location, and the code path behind each claim you will touch.
 
 ### 2. Place the material
 
@@ -75,7 +75,7 @@ Show the changed prose in chat (or open the file for review) and wait for approv
 
 **Explain what and why.** When a step asks the reader to create an account, a project, a token, or a setting the intended reader may not know, say what that thing is and why the project needs it.
 
-**State the boundary.** For privacy, security, network, and data behaviour, state what the software does and does not touch, and name each external service it contacts and why. Distinguish user control from exclusive access: account for authorized clients and hosting providers before making access claims. Explain who controls the server, credentials, and client access when those choices matter. Mechanics the reader only needs to trust belong in `docs/` or the code; steps the reader must take belong on the page.
+**State the boundary.** For privacy, security, network, and data behaviour, state what the software does and does not touch, and name each external service it contacts and why. Distinguish user control from exclusive access: account for authorized clients and hosting providers before making access claims. Explain who controls the server, credentials, and client access when those choices matter. Recommend only setup and deployment paths whose security posture fits the sensitivity of the data; omit unsafe shortcuts, or warn against them explicitly, rather than presenting every technically possible setup as an equal option. Mechanics the reader only needs to trust belong in `docs/` or the code; steps the reader must take belong on the page.
 
 **Durable.** Write sentences that stay true as versions, vendors, and release states change. Release dates, "what's new" sections, listing status, renames, retired components, and provider names that may change belong in release notes or nowhere. Three kinds of time-bound fact earn a place:
 
@@ -89,9 +89,9 @@ When a reader needs a platform fact that may change, date it ("As of 2026-08, â€
 
 **Scoped.** Document what applies to this project and its users. Mention another project when it shaped this one, when readers commonly confuse the two, or as a one-clause anchor to a well-known neighbour ("similar to `grep`"). Keep any fuller comparison measured and even-handed.
 
-**Requirements where the reader starts.** Put a requirement at the start of the path that needs it. A requirement every path needs goes in the first sentence of setup.
+**Requirements where the reader starts.** Put a requirement at the start of the path that needs it, and put any requirement every path shares in the first sentence of setup. Include operational requirements for the primary real-world use case (such as an always-on host, OS permissions, or secure remote access from other devices), not only software dependencies for a local test. When several tools can satisfy a requirement, name the needed capability first and list familiar tools as optional examples rather than mandates.
 
-**Default path short.** Keep the primary path to the fewest accounts, tokens, and dashboard visits. Advanced setups go in optional sections the reader or their agent can adopt.
+**Default path short.** Keep the primary path to the fewest accounts, tokens, and dashboard visits. Organize setup options around the independent choices and common single-tool setups a stranger faces rather than bundling the owner's personal stack. When real-world adoption requires multi-step setup beyond a quick local run (remote access, background service, hosting), keep the README focused on choosing a path and put each complete end-to-end setup in a linked guide under `docs/` (or flag the missing guide to the owner) instead of leaving a rough sketch inline.
 
 **One clear action per step.** When one choice is right, say it. Match each step to the screen the reader actually sees. Write steps an agent can follow mechanically.
 

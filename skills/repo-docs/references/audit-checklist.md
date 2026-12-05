@@ -35,6 +35,7 @@ Check each item against every changed section. Rewrite toward the rule in `SKILL
 
 Apply the reader-address, STE, Global English, and natural-voice checks in [technical-writing.md](technical-writing.md) to every changed section, including PR descriptions and commit messages. Sentence-length thresholds trigger review rather than mechanical cuts.
 
+- Openings, feature lead-ins, and summaries match the audience's technical level; protocol and implementation terms stay in setup and reference unless the reader decides on them.
 - Sentences run in forward order and read aloud like a person talking.
 - No sales flourishes, quips, or personified software. Conditional instructions help readers choose applicable actions; adoption claims explain fit through verified facts.
 - No colon lead-ins, em-dash lists, or "not X, but Y" constructions.
@@ -48,7 +49,7 @@ Apply the reader-address, STE, Global English, and natural-voice checks in [tech
 
 - The repo's own conventions are followed; defaults fill only what they leave open.
 - Code snippets use the language's valid syntax and the repo's indentation. Code uses code font; UI labels use bold. Lists are parallel, ordered only for sequences, and introduced with a complete sentence.
-- *(suggestion)* A README shows the project working near the top (an image with alt text, or a code block with real output). When it doesn't, name the shot that would help most.
+- A README helps a stranger picture the project working before setup (an image with alt text, a real-output code block, or a short everyday walkthrough when visuals do not fit). *(suggestion)* When a UI project lacks a visual, name the shot that would help most.
 - Each heading lets a scanning reader predict the section: a direct label for reference and procedures, a succinct summary for a section that makes one point, common signposts as readers expect them; sentence case; no one-item sections apart from signposts such as License.
 - Each page has one H1 and consecutive heading levels. Task headings use verb phrases; concept headings use noun phrases.
 - Troubleshooting entries quote the literal error or dialog the reader sees.
