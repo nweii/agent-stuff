@@ -1,96 +1,33 @@
 ---
 name: audit-transcription
-description: "Audit auto-generated transcripts for mistranscriptions. Use when the user asks to audit or clean up a Granola, Whisper, or other machine transcript, or to resume pending items in a note's transcription notes."
+description: "Use when auditing or correcting a machine transcript, checking speaker labels, or applying feedback from an earlier review."
 metadata:
   author: nweii
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Audit transcription
 
-## Posture
+Honor the requested scope. For a comparison or a read-only audit, report findings in chat. For cleanup or meeting processing, correct the designated transcript in place. If the user requests review before edits, show the proposed changes first.
 
-Auto-transcribed text is noisy in domain-specific ways. The user almost always knows what they actually said; you don't. **Your job is to flag, not to correct.** Every interpretation is a hypothesis until the user confirms it.
+## Check the source
 
-Expect some flags to be wrong. Apply only corrections the user has seen or authorized.
+Read the entire conversation and any prior corrections. Identify the speakers, subject and vocabulary. Use relevant project records for names and spellings. When a second transcript or recording is available for the task, match the same exchange using nearby words and timestamps. Another transcript can omit speech or repeat the same error. Keep the primary transcript’s repetitions, hesitations, asides and turn order.
 
-## Workflow
+## Decide what to change
 
-### 1. Read the whole transcript before flagging anything
+Use confidence to guide the work privately.
 
-You can't tell what's mangled until you know the topic and shape. Skim end-to-end first.
+- **High.** Apply clear corrections immediately. Check each occurrence in context, including repeated names and speaker labels. A speaker’s factual mistake belongs to the conversation.
+- **Medium.** Take a second pass. Reread the surrounding exchange, check later references and test the strongest alternative against independent evidence. Apply the repair if the evidence resolves it. A short reply between two speakers can be clear in context even when the words alone identify nobody.
+- **Low or still ambiguous.** Preserve the source words. When only the meaning is clear, paraphrase it separately. Keep uncertain wording out of direct quotes.
 
-### 2. Ground vocabulary in the user's context
+For unresolved medium or low readings where the answer would change the record, ask in chat. Give the speaker, nearby exchange and exact phrase, then ask a specific question. Accept a correction, a decision to leave it, or a request to use your judgment. Apply answers across matching contexts. Continue independent work without requiring a reply. Silence leaves uncertain wording as spoken or transcribed.
 
-Check memory and the user's notes before guessing at a term. If a transcribed proper noun matches nothing there, flag it and ask; a similar-sounding name from your own knowledge may be invented.
+## Leave a finished transcript
 
-### 3. Triage into three confidence tiers
+Keep routine corrections and review questions out of the saved notes. Retain an annotation only when it helps a reader interpret a consequential ambiguity or recover from a plausible false correction. Give the original fragment, the alternative and the reason, close to the passage or in one short collapsed note. For example, if sources disagree about whether an invitation was sent, explain the conflict and distinguish sending from acceptance.
 
-| Tier | Example | What to do |
-|------|---------|------------|
-| **High — recurring vocabulary** | A phonetic mishearing of a domain term that appears throughout the transcript (e.g. a tool, product, or library name consistently rendered as a similar-sounding non-word) | Propose find/replace |
-| **Medium — sentence-level gist** | A garbled clause whose meaning is recoverable from context | Propose your interpretation **as a question**: "I think you were saying X here — does that match?" |
-| **Low — unrecoverable** | A sentence where multiple consecutive words are nonsense and the surrounding context doesn't pin down what was being said | Flag as garbled. Do not reconstruct. |
+On resume, respect prior decisions and user-written material. Reconcile earlier automated flags with the current text. Remove obsolete review lists, empty headings and stale review metadata from the processed note. Preserve any evidence that still matters. If the user requested an audit log, keep it separately as specified.
 
-### 4. Settle the high tier
-
-If the user has already authorized applying high-confidence edits, apply them (step 6) and report what changed in a short list. Otherwise show the high-tier list and wait for their pass. Authorization covers the high tier only; medium and low readings wait for the walkthrough.
-
-Treat every correction the user gives, here or in the walkthrough, as a context update: apply it across the rest of the transcript before continuing.
-
-### 5. Walk through the medium and low tiers
-
-Write for a user who has neither the note open nor the passage in memory. Say how many medium and low items remain and ask whether to walk through them now or set them aside. If they set them aside, go to step 7.
-
-Size each message to the pile: one item at a time for a few, small batches of related items for a long pile, all at once when every item is quick. Each item stands alone and carries:
-
-- **Where it falls:** who is speaking and what the conversation is about at that point, in a sentence.
-- **The passage:** the original span, quoted with the line before and after it.
-- **Your reading:** for a medium item, your interpretation and the evidence for it. For a low item, say that nothing in the transcript or the user's notes recovers it.
-- **The question:** answerable in a word or two: confirm, correct, leave as transcribed, or delete.
-
-Apply each answer before sending the next item. "Skip" leaves an item pending. "Stop" ends the walkthrough; the remaining items stay pending.
-
-The walkthrough is done when every item has an answer or the user has stopped it.
-
-### 6. Apply edits
-
-- **High tier and confirmed vocabulary:** inline find/replace.
-- **Confirmed sentence-level readings:** a callout above the passage, with the original kept intact beneath it:
-
-```markdown
-> [!warning] Transcription note (Garbled)
-> gist: <the confirmed reading of what was being said>
-
-<original text left intact>
-```
-
-- **Deletions:** only where the user asked for one.
-
-Pending items stay as transcribed. Never strip the raw transcript.
-
-### 7. Record the audit after the transcript
-
-Add a `## Transcription notes` section after the transcript. It holds:
-
-- A note that the transcript is auto-generated
-- The recurring-vocab glossary
-- Each applied correction, with its original span
-- Each pending item, with its original span, proposed reading, and evidence
-- A pointer to the callout format used for confirmed readings
-
-When nothing is pending, fold the section's body into a collapsed callout (`> [!note]- Transcription audit record`). If the note already has a notes section above the transcript, move it below.
-
-Update the frontmatter `description` to mention auto-transcription, the notes section, and whether items remain pending.
-
-The audit is recorded when the notes section sits after the transcript and every item has an explicit status.
-
-## Anti-patterns
-
-- **Don't rewrite garbled sentences with confident prose.** Even when you think you know what was said, write the gist as a hypothesis in a callout, not as edited dialogue.
-- **Don't keep pushing a guess after the user corrects you.** The correction itself is information about how they think — incorporate it into how you flag the rest.
-- **Don't claim you've recovered something you haven't.** If a clause is gone, mark it `[transcription unintelligible]` rather than fabricating.
-
-## When the user is the only source of truth
-
-If you can't ground a flag in any documented context — no glossary, no project notes, nothing in the codebase — say so explicitly when surfacing the flag. Frame it as "no idea what this is, and nothing in your notes resolves it" rather than producing a confident-sounding guess. The user will tell you, and that's the right division of labor.
+Read the result back. Check each change against the source, speaker continuity, gaps and repeated passages. Verify the transcript remains useful if the user never replies. Report material changes and uncertainties briefly in chat.

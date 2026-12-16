@@ -4,7 +4,7 @@ description: "Add substantive detail from a transcript to an existing meeting or
 disable-model-invocation: true
 metadata:
   author: nweii
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Enrich from transcript
@@ -22,7 +22,7 @@ Read it end to end before writing anything. Skimming misses repeated phrasings, 
 
 If there's an existing note, read it too so the enrichment complements rather than duplicates it.
 
-**Auto-generated transcripts** (i.e., from Whisper, Granola, Otter, etc.) may contain mistranscription errors. Don't quote, bold, or read significance into phrases that look garbled or contain weird word choices that may be transcription artifacts. Flag clearly corrupted passages rather than building interpretation around them. If the transcript needs systematic cleanup, treat that as separate work and surface it to the user rather than mixing it into enrichment.
+**Auto-generated transcripts.** For requested cleanup, follow `audit-transcription` before extracting quotes. For enrichment alone, use reliable passages and preserve the source. If a phrase remains uncertain, use only the meaning supported by the surrounding exchange. Ask about consequential ambiguity in chat and keep working on independent additions.
 
 ## 2. Apply the six dimensions
 
@@ -77,7 +77,7 @@ Ground these in something observable in the transcript when you can. If you're i
 
 Edit the existing note in place. Add the enriched material in a way that fits the note's structure — usually as a new section (e.g. `## Beyond the summary`, `## What was actually said`), or threaded into existing sections where it belongs (bolded exact phrases inline within the relevant context).
 
-Treat the existing note as material to preserve, not to rewrite. The enrichment is mostly additive — leave existing content in place. The exception is when a richer entry you're adding fully subsumes a shallower one; you can replace it, but flag the removal so the user can confirm. The bar is no loss of substance, not literal preservation of every bullet.
+Treat the existing note as material to preserve, not to rewrite. The enrichment is mostly additive — leave existing content in place. The exception is when a richer entry you're adding fully subsumes a shallower one; you can replace it, but confirm the removal with the user first. The bar is no loss of substance, not literal preservation of every bullet.
 
 If the note has a description, summary, or similar metadata field and the enrichment substantively changes what the note is "about," propose a revision and confirm with the user before editing it. Otherwise leave existing metadata alone.
 
@@ -97,14 +97,10 @@ At minimum, the note needs:
 
 Format the metadata according to whatever convention the user's other notes use (frontmatter, no frontmatter, header block, plain prose, etc.).
 
-## 4. Don't fabricate
+## 4. Save within scope
 
-The interpretive dimensions (impressions, implicit signals) require restraint. Don't invent evidence the transcript doesn't contain, and never put words in the user's mouth about what they felt or noticed.
+**Enrich mode:** Save grounded additions when the user asks for enrichment. For a preview request, show the draft in chat first. Ask before attributing a personal impression, removing existing substance or changing the note’s central framing. Complete the rest even if those questions go unanswered.
 
-When in doubt, ask. "I noticed she paused before answering the salary question — did you read that as hesitation or just thinking?" is better than guessing.
+**Scaffold mode:** Present the proposed note for confirmation before saving it.
 
-## 5. Confirm before committing
-
-For **scaffold mode**, present the note to the user before saving so they can adjust title, scope, or framing.
-
-For **enrich mode**, show the user what you propose to add (and where you propose to thread it in) before committing the edit. The user almost always has impressions of their own — things they noticed at the time that the transcript doesn't show — that they'll want to fold in. Make space for that.
+Read back saved changes. Verify quotations against the dialogue, distinguish proposals from commitments, and check for duplicated material on a resumed pass. Keep unanswered review questions in chat.

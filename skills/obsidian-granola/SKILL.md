@@ -1,11 +1,11 @@
 ---
 name: obsidian-granola
-description: "Import Granola meetings into Obsidian, or process an imported meeting through a saved transcription audit and reviewed enrichment. Resume after a transcript is pasted or corrections are confirmed."
+description: "Import Granola meetings into Obsidian or resume after a transcript paste to correct the dialogue and enrich the meeting note."
 compatibility: "Requires readable and writable Obsidian notes. Fetching needs a Granola connection; processing an existing transcript does not. Local audio transcription is optional."
 disable-model-invocation: true
 metadata:
   author: nweii
-  version: "1.4.0"
+  version: "1.5.0"
   internal: true
 ---
 
