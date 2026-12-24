@@ -3,7 +3,7 @@ name: quantify-impact
 description: "Draw out defensible metrics from descriptions of work through questions and explicit estimates. Use when a resume bullet, case study, or pitch needs concrete scale or outcome evidence."
 metadata:
   author: nweii
-  version: "1.2.1"
+  version: "1.2.2"
   credit: fractal-bootcamp/ELITE_CV_TRANSFORMATION.md
 ---
 
@@ -83,7 +83,7 @@ A well-quantified claim contains up to four elements:
 3. **Business context** — why it mattered beyond the immediate task
 4. **Temporal signal** — when relevant (early adoption, tight deadline, rapid growth period)
 
-Not every claim needs all four. But claims with zero numbers are almost always improvable.
+Not every claim needs all four. Claims with zero numbers are worth probing, but never pad a craft or information-architecture bullet with weak inventory counts, platform-owned numbers, or small spec-sheet figures that read as minor or clutter. When real outcome or sustained-scale metrics already anchor the entry, leave pure design/IA bullets unnumbered rather than forcing filler counts.
 
 ## Before/after examples
 
