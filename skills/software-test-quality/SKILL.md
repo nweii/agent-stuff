@@ -3,7 +3,7 @@ name: software-test-quality
 description: "Audit software tests for assertion, fixture, mock, or flakiness problems; choose the test level for a risk; or add meaningful regression coverage for recent changes."
 metadata:
   author: nweii
-  version: "1.1.2"
+  version: "1.1.3"
   credit: "Uses Kent Beck's Test Desiderata (testdesiderata.com) via Lex-Inc/roughdraft and benomahony/testdesiderata."
 ---
 
@@ -41,6 +41,7 @@ Then inspect the failure modes that a structural review can miss:
 - Weak assertions that prove existence instead of behavior.
 - Fixtures that do not represent production inputs.
 - Risky paths that the suite never exercises.
+- Operations tested only separately when one depends on state the other changes.
 - Names that disagree with the behavior asserted.
 - Mocks that encode assumptions the real collaborator does not satisfy. Exercise the real function under test; mock only its dependencies.
 - Tautological expectations derived through the same logic as the implementation.
